@@ -20,25 +20,43 @@ pnpm --filter @workspace/db run push   # create the database schema
 
 ## Running
 
-LifeHub runs as two processes: the API server and the Vite frontend.
+The easiest way to start everything is the one-command run script (also the
+command to use as a hosting platform's "run command" after `pnpm install`):
+
+```bash
+./scripts/dev.sh
+```
+
+It:
+
+1. loads `.env` from the repo root (variables already set in the environment
+   win over `.env`),
+2. fails fast if `DATABASE_URL` is missing,
+3. pushes the database schema (`drizzle-kit push`, non-interactive — stdin
+   is `/dev/null`, so it never hangs waiting for a prompt),
+4. starts the API server (port `API_PORT`, default 3000) and the frontend
+   (port `WEB_PORT`, default 8080, base path `BASE_PATH`, default `/`),
+5. exits non-zero and stops the other process as soon as either one dies,
+   so a crash is never hidden behind a half-running app.
+
+Options (environment variables): `API_PORT`, `WEB_PORT`, `BASE_PATH`,
+`SKIP_DB_PUSH=1` to skip the schema push, and `DB_PUSH_FORCE=1` to
+auto-approve schema changes that drizzle-kit would otherwise ask about (e.g.
+data loss). If the push fails because it needs confirmation, run
+`pnpm --filter @workspace/db run push` once in a terminal.
+
+To run the two processes manually instead:
 
 ```bash
 # Terminal 1
 DATABASE_URL=... PORT=3000 pnpm --filter @workspace/api-server run dev
 
-# Terminal 2
+# Terminal 2 (API_PORT tells the dev proxy where the API is; default 3000)
 PORT=8080 BASE_PATH=/ pnpm --filter @workspace/nachlass run dev
 ```
 
-Or start both with a single command (e.g. as a hosting platform's "run
-command" after `pnpm install`), with `DATABASE_URL` set in the environment:
-
-```bash
-(PORT=3000 pnpm --filter @workspace/api-server run dev &) && PORT=8080 BASE_PATH=/ pnpm --filter @workspace/nachlass run dev
-```
-
 The frontend proxies `/api` requests to the API server, so visiting the
-frontend's port (8080 above) gives you the full app.
+frontend's port (8080 by default) gives you the full app.
 
 ## Accounts
 
