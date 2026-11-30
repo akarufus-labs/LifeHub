@@ -1,0 +1,1 @@
+ALTER TABLE "persons" ADD COLUMN "category" text DEFAULT 'person' NOT NULL;

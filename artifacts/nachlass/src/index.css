@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Nunito', sans-serif;
+  --font-display: 'Lora', serif;
+
+  /* Calm, gentle palette */
+  --color-background: hsl(35 30% 98%); /* Warm off-white */
+  --color-foreground: hsl(220 15% 25%); /* Soft charcoal */
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(220 15% 25%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(220 15% 25%);
+  
+  --color-primary: hsl(180 25% 45%); /* Muted Teal */
+  --color-primary-foreground: hsl(0 0% 100%);
+  
+  --color-secondary: hsl(35 20% 90%); /* Warm gray */
+  --color-secondary-foreground: hsl(220 15% 25%);
+  
+  --color-muted: hsl(35 20% 94%);
+  --color-muted-foreground: hsl(220 10% 45%);
+  
+  --color-accent: hsl(40 60% 85%); /* Soft amber */
+  --color-accent-foreground: hsl(40 80% 30%);
+  
+  --color-destructive: hsl(0 50% 65%); /* Soft red */
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  --color-border: hsl(35 20% 90%);
+  --color-input: hsl(35 20% 90%);
+  --color-ring: hsl(180 25% 45%);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+:root {
+  --background: 35 30% 98%;
+  --foreground: 220 15% 25%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 15% 25%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 15% 25%;
+  --primary: 180 25% 45%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 35 20% 90%;
+  --secondary-foreground: 220 15% 25%;
+  --muted: 35 20% 94%;
+  --muted-foreground: 220 10% 45%;
+  --accent: 40 60% 85%;
+  --accent-foreground: 40 80% 30%;
+  --destructive: 0 50% 65%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 35 20% 90%;
+  --input: 35 20% 90%;
+  --ring: 180 25% 45%;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20 selection:text-primary;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/50 shadow-sm;
+  }
+  
+  .status-todo {
+    @apply bg-slate-100 text-slate-600 border-slate-200;
+  }
+  .status-in_progress {
+    @apply bg-amber-100 text-amber-700 border-amber-200;
+  }
+  .status-done {
+    @apply bg-emerald-100 text-emerald-700 border-emerald-200;
+  }
+}
