@@ -30,6 +30,13 @@ DATABASE_URL=... PORT=3000 pnpm --filter @workspace/api-server run dev
 PORT=8080 BASE_PATH=/ pnpm --filter @workspace/nachlass run dev
 ```
 
+Or start both with a single command (e.g. as a hosting platform's "run
+command" after `pnpm install`), with `DATABASE_URL` set in the environment:
+
+```bash
+(PORT=3000 pnpm --filter @workspace/api-server run dev &) && PORT=8080 BASE_PATH=/ pnpm --filter @workspace/nachlass run dev
+```
+
 The frontend proxies `/api` requests to the API server, so visiting the
 frontend's port (8080 above) gives you the full app.
 
