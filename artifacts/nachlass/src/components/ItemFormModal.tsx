@@ -54,7 +54,8 @@ const createFormSchema = (requirePerson: boolean) =>
     dueDate: z.string().optional().nullable(),
   });
 
-type FormValues = z.infer<ReturnType<typeof createFormSchema>>;
+type FormInput = z.input<ReturnType<typeof createFormSchema>>;
+type FormValues = z.output<ReturnType<typeof createFormSchema>>;
 
 interface ItemFormModalProps {
   open: boolean;
@@ -195,7 +196,7 @@ export function ItemFormModal({ open, onOpenChange, personId, defaultCategoryId,
   const needsPersonSelector = !personId && !item;
   const formSchema = createFormSchema(needsPersonSelector);
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: "",
