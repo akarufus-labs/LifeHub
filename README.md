@@ -81,4 +81,4 @@ stack, and a description of each package.
 
 ## License
 
-MIT — see [`LICENSE`](./LICENSE).
+[PolyForm Noncommercial 1.0.0](LICENSE) — free for personal, non-commercial use: clone it, run it, and change it to fit your own needs. Commercial use (including selling it or offering it as a hosted service/SaaS) is not permitted without a separate commercial license — reach out to [@akaRufus](https://github.com/akaRufus) if you are interested.
